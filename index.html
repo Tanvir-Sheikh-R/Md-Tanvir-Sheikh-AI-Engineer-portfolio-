@@ -132,9 +132,11 @@
 
                 <div class="projects-grid">
                     <article class="project-card-v2">
-                        <img class="project-photo" src="assets\Boi_bondhu.png" alt="পাঠ সমাধান">
-                        <div class="project-info-v2">
-                            <h3 class="project-title-v2">পাঠ সমাধান - Bengali Textbook RAG Assistant</h3>
+                        <img class="project-photo" src="assets\Boi_bondhu.png" alt="বই বন্ধু">
+
+
+                        <!-- <div class="project-info-v2">
+                            <h3 class="project-title-v2">বই বন্ধু - Bengali Textbook RAG Assistant</h3>
                             <p class="project-desc-v2">An end-to-end retrieval-augmented tutor over the NCTB national
                                 curriculum, letting students ask questions in Bangla and get answers grounded in their
                                 own textbook chapter.</p>
@@ -165,7 +167,60 @@
                                     GitHub</a><a href="http://boi-bondhu.duckdns.org/" target="_blank"
                                     class="proj-btn proj-btn-live"><i class="ph ph-arrow-square-out"></i> Live Demo</a>
                             </div>
+                        </div> -->
+
+                        <div class="project-info-v2">
+                            <h3 class="project-title-v2">বই বন্ধু - Bengali Textbook RAG Assistant</h3>
+                            <p class="project-desc-v2">An end-to-end retrieval-augmented study companion over the NCTB
+                                national curriculum: students pick a chapter, ask questions in English or Bangla, take
+                                auto-generated quizzes and track their progress — every answer grounded in that chapter's
+                                own textbook pages.</p>
+                            <button class="project-expand-btn" data-target="proj1Details">View Details <i
+                                    class="ph ph-caret-down"></i></button>
+                            <div class="project-bullets-collapse" id="proj1Details">
+                                <ul class="project-bullets-list">
+                                    <li>LangChain / LangChain-Core / LangChain-Community / LangChain-Classic, BM25Retriever
+                                        + FAISS dense vectors combined through EnsembleRetriever (hybrid weights 0.4/0.6,
+                                        k=5), with an md5-hashed per-chapter index layout under <code>embedding_cache/</code>
+                                        — retrieval loads pre-built <code>index.faiss</code> + <code>index.pkl</code>
+                                        instead of re-embedding anything at query time.</li>
+                                    <li>Offline data pipeline with EasyOCR (Bangla + English, GPU-accelerated via
+                                        PyTorch/torchvision), pdf2image + Poppler and
+                                        <code>RecursiveCharacterTextSplitter</code> (chunk 1500 / overlap 350) producing
+                                        385 searchable chapters across 27 NCTB books; JSON-based caching with resumable
+                                        partial runs.</li>
+                                    <li>Dense retrieval uses <code>intfloat/multilingual-e5-base</code> (768-d) with the
+                                        <code>query:</code> / <code>passage:</code> prefixes, so the stored chunk text stays
+                                        clean; the model directory is flattened and baked into the container image (cache
+                                        trimmed 10.1 GB → 1.1 GB by dropping duplicate weight formats).</li>
+                                    <li>Grounded generation with Groq (<code>openai/gpt-oss-120b</code>) as primary and
+                                        DeepSeek (<code>deepseek-chat</code>) as automatic fallback, streamed to the browser
+                                        as NDJSON token events with page-level citations and follow-up-question detection.</li>
+                                    <li>Quiz + progress layer: FastAPI generates 5 chapter-grounded MCQs per request with the
+                                        answer key kept server-side, grades them with explanations, and stores one SQLite
+                                        (WAL) row per answered question — powering per-chapter accuracy, weak-topic
+                                        detection, a subject filter, resettable history and an LLM-written parent summary
+                                        with a deterministic fallback.</li>
+                                    <li>Bilingual by design (English default, one toggle to বাংলা) across UI labels, subject
+                                        names, machine-translated chapter titles and the AI's answer language; deployed as a
+                                        Docker image on AWS EC2 with a Next.js 16 frontend on Vercel that proxies
+                                        <code>/api/*</code> server-side, so the HTTPS site never hits the plain-HTTP backend
+                                        (no CORS, no mixed content).</li>
+                                    <li>Next.js 16 (App Router, Turbopack) + React 19 + TypeScript, Tailwind CSS v4,
+                                        react-markdown + remark-gfm for answer rendering, lucide-react icons, and Hind
+                                        Siliguri (Bengali webfont) via next/font; catalog served with ETag, gzip and a
+                                        localStorage cache for instant repeat loads.</li>
+                                </ul>
+                            </div>
+                            <div class="project-btn-row"><a
+                                    href="https://github.com/Tanvir-Sheikh-R/boibondhu"
+                                    target="_blank" class="proj-btn proj-btn-github"><i class="ph ph-github-logo"></i>
+                                    GitHub</a><a href="https://boibondhu.vercel.app/" target="_blank"
+                                    class="proj-btn proj-btn-live"><i class="ph ph-arrow-square-out"></i> Live Demo</a>
+                            </div>
                         </div>
+
+
                     </article>
 
                     <article class="project-card-v2">
@@ -174,9 +229,9 @@
                             <h3 class="project-title-v2">Personal AI Assistant with RAG</h3>
                             <p class="project-desc-v2">An agentic assistant with document retrieval and tool-use
                                 orchestration.</p>
-                            <button class="project-expand-btn" data-target="proj1Details">View Details <i
+                            <button class="project-expand-btn" data-target="personalAiAssistantDetails">View Details <i
                                     class="ph ph-caret-down"></i></button>
-                            <div class="project-bullets-collapse" id="proj1Details">
+                            <div class="project-bullets-collapse" id="personalAiAssistantDetails">
                                 <ul class="project-bullets-list">
                                     <li>Built an agentic AI assistant using LangGraph for stateful tool orchestration
                                         and workflow control.</li>
@@ -193,7 +248,7 @@
                             <div class="project-btn-row"><a
                                     href="https://github.com/Tanvir-Sheikh-R/Personal-AI-Assistant__GPT-app-with-FastAPI"
                                     target="_blank" class="proj-btn proj-btn-github"><i class="ph ph-github-logo"></i>
-                                    GitHub</a><a href="http://personal-ai-assistant.duckdns.org/" target="_blank"
+                                    GitHub</a><a href="https://ai-chatbot-groqllm.streamlit.app/" target="_blank"
                                     class="proj-btn proj-btn-live"><i class="ph ph-arrow-square-out"></i> Live Demo</a>
                             </div>
                         </div>
